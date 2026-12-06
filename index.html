@@ -57,11 +57,11 @@ button,input{font:inherit}
 #expandChat,#sendChat{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #ffffffa8;background:#1b3747a8;color:#fff;font-size:22px;backdrop-filter:blur(8px)}
 #chatInput{min-width:0;flex:1;height:52px;border:1px solid #ffffffa8;border-radius:28px;background:#193846a8;color:#fff;padding:0 18px;outline:none;backdrop-filter:blur(12px);font-size:15px}
 #chatInput::placeholder{color:#f2f7fa}
-#chatLog{display:none;position:absolute;right:16px;bottom:80px;width:min(330px,calc(100vw - 32px));height:230px;border:1px solid #ffffff80;border-radius:16px;background:#102c3deF;backdrop-filter:blur(14px);pointer-events:auto;overflow:hidden}
+#chatLog{display:none;position:absolute;left:50%;right:auto;bottom:calc(142px + var(--safe-bottom));transform:translateX(-50%);width:min(330px,calc(100vw - 32px));height:174px;border:1px solid #ffffff80;border-radius:16px;background:#102c3deF;backdrop-filter:blur(14px);pointer-events:auto;overflow:hidden;z-index:30}
 #chatLog.open{display:block}
-#chatLogHead{height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;background:#ffffff18;font-size:12px;letter-spacing:.1em}
+#chatLogHead{height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;background:#ffffff18;font-size:12px;letter-spacing:.1em}
 #chatLogHead button{border:0;background:none;color:#fff;font-size:22px}
-#messages{height:190px;overflow:auto;padding:10px;font-size:13px}
+#messages{height:calc(100% - 40px);box-sizing:border-box;overflow:auto;padding:9px 10px;font-size:13px}
 .msg{padding:7px 9px;margin-bottom:7px;border-radius:10px;background:#ffffff18;overflow-wrap:anywhere}
 #hint{display:none}
 #opening{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:22px;overflow:hidden;background:#102a36}
@@ -172,28 +172,29 @@ h1{font-size:clamp(25px,7vw,34px);line-height:1.08;letter-spacing:.06em;margin:0
 #companion{
  position:absolute;left:768px;top:433px;width:150px;height:190px;transform:translate(-50%,-50%);
  display:none;z-index:35;pointer-events:auto;cursor:pointer;
- filter:drop-shadow(0 0 5px rgba(255,255,255,.72)) drop-shadow(0 0 12px rgba(120,210,255,.72)) drop-shadow(0 0 22px rgba(90,185,255,.48));
+ filter:drop-shadow(0 0 4px rgba(255,255,238,.92)) drop-shadow(0 0 8px rgba(255,239,190,.72)) drop-shadow(0 0 14px rgba(255,218,145,.42));
 }
 #companion.visible{display:block;animation:companionFloat 4.8s ease-in-out infinite}
 #companion img{
+ position:relative;z-index:1;
  width:100%;height:100%;object-fit:cover;border-radius:50%;
- opacity:.70;
- /* Keep the portrait clear through most of its area; feather only the outer edge. */
- mask-image:radial-gradient(ellipse at center, #000 0%, #000 82%, rgba(0,0,0,.92) 89%, rgba(0,0,0,.62) 95%, rgba(0,0,0,.22) 98%, transparent 100%);
- -webkit-mask-image:radial-gradient(ellipse at center, #000 0%, #000 82%, rgba(0,0,0,.92) 89%, rgba(0,0,0,.62) 95%, rgba(0,0,0,.22) 98%, transparent 100%);
- mix-blend-mode:screen;filter:grayscale(.12) brightness(1.12) contrast(.9);
+ opacity:.5;
+ /* Feather lebih lebar agar tepian foto melebur lembut ke latar. */
+ mask-image:radial-gradient(ellipse at center, #000 0%, #000 56%, rgba(0,0,0,.96) 66%, rgba(0,0,0,.84) 74%, rgba(0,0,0,.64) 82%, rgba(0,0,0,.40) 89%, rgba(0,0,0,.18) 95%, transparent 100%);
+ -webkit-mask-image:radial-gradient(ellipse at center, #000 0%, #000 56%, rgba(0,0,0,.96) 66%, rgba(0,0,0,.84) 74%, rgba(0,0,0,.64) 82%, rgba(0,0,0,.40) 89%, rgba(0,0,0,.18) 95%, transparent 100%);
+ mix-blend-mode:normal;filter:grayscale(.08) brightness(1.04) contrast(.98);
 }
 #companion:before{
  content:"";position:absolute;inset:2.5%;border-radius:50%;pointer-events:none;z-index:2;
- border:1px solid rgba(235,251,255,.42);
- box-shadow:0 0 4px 1px rgba(255,255,255,.88),0 0 9px 3px rgba(185,235,255,.82),0 0 17px 5px rgba(105,202,255,.62),0 0 26px 8px rgba(90,180,255,.34),inset 0 0 7px rgba(235,250,255,.30);
+ border:1px solid rgba(255,252,232,.82);
+ box-shadow:0 0 3px 1px rgba(255,255,245,.96),0 0 7px 2px rgba(255,244,211,.78),0 0 12px 3px rgba(255,224,170,.42),inset 0 0 5px rgba(255,252,235,.38);
 }
 #companion:after{
  content:"";position:absolute;inset:1%;border-radius:50%;pointer-events:none;z-index:1;
- border:1px solid rgba(224,248,255,.18);
- box-shadow:0 0 7px 2px rgba(230,249,255,.62),0 0 15px 5px rgba(150,220,255,.42),0 0 24px 8px rgba(100,190,255,.22);
+ border:1px solid rgba(255,248,224,.24);
+ box-shadow:0 0 5px 1px rgba(255,255,240,.48),0 0 10px 3px rgba(255,237,196,.28);
 }
-#companionLabel{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);white-space:nowrap;color:white;font-size:12px;font-weight:800;text-shadow:0 2px 6px #16394c}
+#companionLabel{position:absolute;z-index:8;left:50%;bottom:-20px;transform:translateX(-50%);white-space:nowrap;color:white;font-size:12px;font-weight:800;text-shadow:0 2px 6px #16394c;pointer-events:none}
 @keyframes companionFloat{0%,100%{margin-top:0;opacity:.82}50%{margin-top:-9px;opacity:1}}
 #companionSpeech{
  display:none;position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);
@@ -229,21 +230,21 @@ h1{font-size:clamp(25px,7vw,34px);line-height:1.08;letter-spacing:.06em;margin:0
  display:block;position:absolute;inset:-22% -22%;z-index:4;pointer-events:none;border-radius:50%;
  background:
   radial-gradient(circle at 5% 22%,rgba(255,255,255,.95) 0 1.15px,transparent 2.5px),
-  radial-gradient(circle at 14% 68%,rgba(222,246,255,.88) 0 1.05px,transparent 2.4px),
+  radial-gradient(circle at 14% 68%,rgba(255,255,255,.88) 0 1.05px,transparent 2.4px),
   radial-gradient(circle at 23% 10%,rgba(255,255,255,.82) 0 1px,transparent 2.3px),
-  radial-gradient(circle at 32% 87%,rgba(238,249,255,.92) 0 1.15px,transparent 2.5px),
-  radial-gradient(circle at 42% 28%,rgba(255,246,220,.82) 0 1px,transparent 2.3px),
+  radial-gradient(circle at 32% 87%,rgba(255,255,255,.92) 0 1.15px,transparent 2.5px),
+  radial-gradient(circle at 42% 28%,rgba(255,255,255,.82) 0 1px,transparent 2.3px),
   radial-gradient(circle at 52% 76%,rgba(255,255,255,.9) 0 1.15px,transparent 2.5px),
-  radial-gradient(circle at 62% 12%,rgba(221,244,255,.9) 0 1.15px,transparent 2.5px),
+  radial-gradient(circle at 62% 12%,rgba(255,255,255,.9) 0 1.15px,transparent 2.5px),
   radial-gradient(circle at 72% 58%,rgba(255,255,255,.88) 0 1.05px,transparent 2.4px),
-  radial-gradient(circle at 84% 25%,rgba(255,245,220,.86) 0 1.05px,transparent 2.4px),
+  radial-gradient(circle at 84% 25%,rgba(255,255,255,.86) 0 1.05px,transparent 2.4px),
   radial-gradient(circle at 94% 72%,rgba(255,255,255,.9) 0 1.15px,transparent 2.5px),
   radial-gradient(circle at 9% 48%,rgba(255,255,255,.72) 0 .9px,transparent 2.2px),
-  radial-gradient(circle at 27% 48%,rgba(222,246,255,.76) 0 .9px,transparent 2.2px),
+  radial-gradient(circle at 27% 48%,rgba(255,255,255,.76) 0 .9px,transparent 2.2px),
   radial-gradient(circle at 47% 5%,rgba(255,255,255,.76) 0 .9px,transparent 2.2px),
-  radial-gradient(circle at 67% 92%,rgba(255,246,220,.76) 0 .9px,transparent 2.2px),
+  radial-gradient(circle at 67% 92%,rgba(255,255,255,.76) 0 .9px,transparent 2.2px),
   radial-gradient(circle at 89% 48%,rgba(255,255,255,.76) 0 .9px,transparent 2.2px);
- filter:drop-shadow(0 0 2px rgba(225,249,255,.8));
+ filter:drop-shadow(0 0 2px rgba(255,218,126,.92));
  opacity:1;animation:companionGlitter 4.2s ease-in-out infinite alternate;
 }
 @keyframes companionGlitter{
@@ -304,7 +305,7 @@ h1{font-size:clamp(25px,7vw,34px);line-height:1.08;letter-spacing:.06em;margin:0
   <div id="rightButtons"><button class="round" id="emojiToggle" type="button" aria-label="Pilih ekspresi">☻</button><button class="round" id="run">➤</button><button class="round" id="openLog">•••</button></div>
   <div id="emojiPicker" aria-label="Pilih ekspresi"><button type="button" data-emoji="😀" aria-label="Senang">😀</button><button type="button" data-emoji="😍" aria-label="Sayang">😍</button><button type="button" data-emoji="😂" aria-label="Tertawa">😂</button><button type="button" data-emoji="😢" aria-label="Sedih">😢</button></div>
   <form id="chatBar"><button type="button" id="expandChat" aria-label="Perbesar obrolan">⛶</button><input id="chatInput" maxlength="140" placeholder="Katakan sesuatu..." autocomplete="off"><button id="sendChat" type="submit" aria-label="Kirim">➤</button></form>
-  <section id="chatLog"><div id="chatLogHead"><strong>OBROLAN DUNIA</strong><button id="closeLog" type="button">×</button></div><div id="messages"><div class="msg">Selamat datang di Heaven World. Sapa pemain lain!</div></div></section>
+  <section id="chatLog"><div id="chatLogHead"><strong>OBROLAN DUNIA</strong><button id="closeLog" type="button">×</button></div><div id="messages"><div class="msg">Selamat datang di Heaven World. Nikmati perjalananmu.</div></div></section>
  </div>
  <section id="opening">
   <div id="openingBackdrop" aria-hidden="true"></div>
@@ -328,7 +329,7 @@ h1{font-size:clamp(25px,7vw,34px);line-height:1.08;letter-spacing:.06em;margin:0
      <label>Hubunganmu</label>
      <input id="companionRelation" maxlength="40" placeholder="Contoh: Ayah saya">
      <label>Nama</label>
-     <input id="companionName" maxlength="30" placeholder="Ibu / Ayah / Nama lainnya">
+     <input id="companionName" maxlength="30" placeholder="Ibu / Ayah / Orang lain">
      <label>Cerita, kepribadian, dan kenangan</label>
      <textarea id="companionMemory" maxlength="700" placeholder="Ceritakan cara orang ini berbicara, hal yang disukai, dan kenangan yang ingin kamu bagikan."></textarea>
      <small>Ini membuat sosok pendamping virtual fiktif berdasarkan detail yang kamu berikan. Ini bukan komunikasi langsung dari orang tersebut.</small>
